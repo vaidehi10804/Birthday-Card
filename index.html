@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mummyyyy 💖</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+overflow:hidden;
+font-family:Arial,sans-serif;
+text-align:center;
+}
+
+h1{
+color:#ff4f81;
+font-size:45px;
+animation:fade 2s;
+}
+
+.container{
+position:relative;
+}
+
+.cake{
+margin-top:30px;
+position:relative;
+display:none;
+}
+
+.layer{
+width:220px;
+height:80px;
+background:#ffb6c1;
+border-radius:10px;
+}
+
+.layer2{
+width:180px;
+height:60px;
+background:#ffcce0;
+margin:auto;
+margin-top:-10px;
+border-radius:10px;
+}
+
+.candle{
+width:15px;
+height:50px;
+background:white;
+position:absolute;
+top:-40px;
+left:102px;
+border-radius:5px;
+}
+
+.flame{
+width:15px;
+height:20px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-18px;
+animation:flicker .5s infinite alternate;
+}
+
+button{
+padding:12px 25px;
+border:none;
+background:#ff4f81;
+color:white;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin-top:25px;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.message{
+display:none;
+font-size:30px;
+color:#ff4f81;
+margin-top:20px;
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-20px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(100vh) rotate(720deg);
+}
+}
+
+@keyframes flicker{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.2);
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 id="title">
+🎉 Happy Birthday Mummyyy 🎉
+</h1>
+
+<div class="cake" id="cake">
+
+<div class="candle" id="candle">
+<div class="flame" id="flame"></div>
+</div>
+
+<div class="layer2"></div>
+<div class="layer"></div>
+
+</div>
+
+<button id="btn">
+Blow Candles 💨
+</button>
+
+<div class="message" id="message">
+💖 Love you Mom 💖<br>
+be always happy ✨
+</div>
+
+
+<script>
+
+let cake=document.getElementById("cake");
+
+setTimeout(()=>{
+cake.style.display="block";
+},1500);
+
+document.getElementById("btn").onclick=function(){
+
+document.getElementById("flame").style.display="none";
+
+for(let i=0;i<80;i++){
+
+let confetti=document.createElement("div");
+
+confetti.className="confetti";
+
+confetti.style.left=Math.random()*100+"vw";
+
+confetti.style.background=
+`hsl(${Math.random()*360},100%,50%)`;
+
+confetti.style.animationDuration=
+(Math.random()*3+2)+"s";
+
+document.body.appendChild(confetti);
+
+}
+
+document.getElementById("message").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
